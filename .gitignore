@@ -1,0 +1,10 @@
+# Pastas de dados persistentes do Docker
+postgres_data_orion/
+postgres_data_orion_pg18/
+redis_data_orion/
+n8n_data_orion/
+evolution_instances_orion/
+
+# Arquivos de ambiente e temporários locais
+.env
+*.log
