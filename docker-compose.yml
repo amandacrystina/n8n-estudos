@@ -1,14 +1,15 @@
 services:
   # Banco de dados PostgreSQL + pgvector
+# Banco de dados PostgreSQL + pgvector
   database:
-    image: pgvector/pgvector:pg14
+    image: pgvector/pgvector:pg18
     container_name: orion-n8n-database
     environment:
       POSTGRES_USER: orion
       POSTGRES_PASSWORD: orion
       POSTGRES_DB: orion
     volumes:
-      - ./postgres_data_orion:/var/lib/postgresql/data
+      - ./postgres_data_orion_pg18:/var/lib/postgresql
     ports:
       - "5432:5432"
     networks:
@@ -21,7 +22,7 @@ services:
 
   # Redis do evolution
   redis:
-    image: redis:6-alpine
+    image: redis:8-alpine
     container_name: orion-n8n-redis
     command: redis-server --requirepass orion
     volumes:
@@ -38,7 +39,7 @@ services:
 
   # N8N principal
   n8n:
-    image: docker.n8n.io/n8nio/n8n
+    image: docker.n8n.io/n8nio/n8n:latest
     container_name: orion-n8n-main
     depends_on:
       database:
@@ -46,7 +47,7 @@ services:
       redis:
         condition: service_healthy
     environment:
-      # Configurações do N8N
+      # Configurações do N8N - bom olhar documentação para detalhes sobre a quantidade e o tipo de dados que ele esta gravando
       N8N_HOST: localhost
       N8N_PORT: 5678
       N8N_PROTOCOL: http
@@ -82,7 +83,7 @@ services:
   # Evolution / WhatsApp
   evolution-api:
     container_name: orion-evolution-api
-    image: atendai/evolution-api:v2.2.0
+    image: evoapicloud/evolution-api:v2.3.8
     ports:
       - "8080:8080"
     environment:
